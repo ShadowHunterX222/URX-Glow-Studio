@@ -1,0 +1,44 @@
+{
+  "name": "urx-glow-studio",
+  "version": "1.0.0",
+  "description": "Custom lighting studio for the URX Core75 keyboard.",
+  "main": "main.js",
+  "author": "URX Glow Studio",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "in.urx.glowstudio",
+    "productName": "URX Glow Studio",
+    "directories": { "output": "dist" },
+    "files": [
+      "app.js",
+      "index.html",
+      "styles.css",
+      "manifest.webmanifest",
+      "sw.js",
+      "main.js",
+      "preload.js",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "URX-Glow-Studio-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "URX Glow Studio"
+    }
+  }
+}

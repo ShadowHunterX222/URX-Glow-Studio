@@ -2,10 +2,22 @@
 
 A local lighting studio for the URX Core75. It uses the keyboard's QMK VIA HID interface and does not flash firmware.
 
-## Start
+## Web version
+
+The web app runs on GitHub Pages over HTTPS, which lets supported Chromium browsers request WebHID access. The browser page must remain open to stream custom effects. Browsers may throttle background tabs, and closing the tab ends its lighting stream. A service worker caches the app shell for offline loading; it does not keep keyboard effects running after the page closes.
+
+After GitHub Pages is enabled for this repository, open `https://ShadowHunterX222.github.io/URX-Glow-Studio/` in Chrome or Edge. Connect by USB for all custom Studio effects. Music Sync supports reduced-rate 2.4 GHz streaming.
+
+## Windows app
+
+Download `URX-Glow-Studio-Setup-1.0.0.exe` from the repository's **Releases** page, run the installer, then launch URX Glow Studio. It uses the same interface and WebHID protocol. Minimizing or closing the app window hides it in the Windows notification area, so its lighting stream continues. Right-click the tray icon and select **Quit and stop lighting** to stop the process and its stream.
+
+The installer is built by the `Build Windows installer` GitHub Actions workflow. To build a release, run that workflow with a version such as `v1.0.0`, or push a matching version tag.
+
+## Local development
 
 1. Connect the keyboard by USB, or connect the URX 2.4 GHz dongle with the keyboard paired and switched to 2.4G.
-2. Double-click `START-URX-GLOW.bat` (Python 3 must be installed).
+2. Double-click `START-URX-GLOW.bat` (Python 3 must be installed), or run `npm install` and `npm start` for the desktop wrapper.
 3. In Chrome or Edge, click **Connect USB** for the cable, or **Connect 2.4G** for the paired receiver. Select the matching URX device in the browser prompt. The USB keyboard reports `VID 36B0 / PID 3130`; the 2.4 GHz receiver reports `VID 36B0 / PID 3002`.
 
 The launcher serves the page from `127.0.0.1` because WebHID and microphone capture need a secure browser context. Keep the command window open while using Studio.
