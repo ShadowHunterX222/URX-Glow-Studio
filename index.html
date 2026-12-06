@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <title>URX Glow Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand"><span class="brand-mark">U</span><span>URX<br><b>GLOW STUDIO</b></span></div>
+      <div class="rail-label">WORKSPACE</div>
+      <button class="nav active" data-page="studio"><span>◈</span> Lighting studio</button>
+      <button class="nav" data-page="music"><span>♫</span> Music sync</button>
+      <button class="nav" data-page="keys"><span>⌗</span> Per-key colour</button>
+      <button class="nav" data-page="profiles"><span>▤</span> Profiles</button>
+      <div class="rail-bottom"><span class="dot"></span><span id="rail-status">Not connected</span><small>CORE75 · USB / 2.4G</small></div>
+    </aside>
+
+    <main>
+      <header class="topbar"><div><span class="eyebrow">URX CORE75</span><span class="crumb"> / <b id="page-title">Lighting studio</b></span></div><div class="top-actions"><span class="transport" id="transport-label">VIA HID · USB</span><button class="button connect" id="connect-usb">Connect USB <span>↗</span></button><button class="button subtle connect-wireless" id="connect-wireless">Connect 2.4G</button><button class="icon-button" id="disconnect" title="Disconnect" hidden>⏻</button></div></header>
+      <div class="content">
+        <section class="page" id="page-studio">
+          <div class="hero"><div><div class="eyebrow">LIGHT, IN YOUR OWN WAY</div><h1>Make it <em>feel</em> right.</h1><p>Soft colour, smooth motion. Tune the board in a few clicks.</p></div><div class="hero-orb"><i></i><i></i><i></i></div></div>
+          <div class="studio-grid">
+            <div class="panel effects-panel"><div class="panel-head"><div><span class="eyebrow">01 / ANIMATION</span><h2>Choose a motion</h2></div><span class="firmware-pill">ON KEYBOARD</span></div>
+              <div class="effect-toolbar"><input id="effect-search" type="search" placeholder="Search effects…"><span id="effect-count">6 effects</span></div>
+              <div class="effect-filters" id="effect-filters"></div>
+              <div class="effect-list" id="effects"></div>
+              <div class="control-row"><label for="speed">Motion speed <span id="speed-value">45%</span></label><input id="speed" type="range" min="0" max="255" value="112"><div class="range-ends"><span>Calm</span><span>Quick</span></div></div>
+            </div>
+            <div class="panel palette-panel"><div class="panel-head"><div><span class="eyebrow">02 / COLOUR MOOD</span><h2>Find your palette</h2></div><span class="swatch-icon">◉</span></div><div class="palette-grid" id="palettes"></div><label class="custom-colour"><span>Custom colour · Studio effects</span><input type="color" id="custom-palette-colour" value="#e6a995"></label><div class="selected-palette"><span class="palette-preview" id="palette-preview"></span><span><b id="palette-name">Rose Gold</b><small>Selected palette</small></span></div><div class="control-row tint-control"><label for="tint-compensation">Cyan tint compensation <span id="tint-compensation-value">55%</span></label><input id="tint-compensation" type="range" min="0" max="100" value="55"><small>Warms the LED output to offset the blue/cyan switch tint. Tune this using your custom white palette.</small></div><p class="palette-note">Curated palettes colour Studio effects. Tint correction applies to Studio streaming and saved per-key colours; firmware effects use their own colours.</p><div class="control-row brightness-row"><label for="brightness">Overall brightness <span id="brightness-value">32%</span></label><input id="brightness" type="range" min="0" max="255" value="82"><div class="range-ends"><span>Soft glow</span><span>Full</span></div></div><button class="button subtle full" id="apply-look">Apply this look <span>→</span></button></div>
+          </div>
+          <div class="keyboard-panel panel"><div class="keyboard-title"><div><span class="eyebrow">LIVE PREVIEW</span><h2>Your Core75</h2></div><span class="mini-status"><span class="dot"></span><span id="preview-status">Preview mode</span></span></div><div class="keyboard-preview" id="keyboard-preview"></div><div class="keyboard-foot"><span>82 addressable LEDs</span><span>Changes save to the keyboard</span></div></div>
+          <div class="notice" id="notice"><span>✦</span><span>Choose Connect USB for full custom Studio effects. Music Sync also works over 2.4G in a reduced-rate mode; other custom Studio patterns remain preview-only wirelessly. Fn + F toggles Max Brightness in 2.4G mode.</span></div>
+        </section>
+        <section class="page" id="page-music" hidden>
+          <div class="page-intro"><div class="eyebrow">AUDIO-RESPONSIVE LIGHTING</div><h1>Feel the <em>rhythm.</em></h1><p>Use your microphone to make the keyboard lighting respond to nearby music.</p></div>
+          <div class="panel music-panel"><div class="panel-head"><div><span class="eyebrow">LOCAL MICROPHONE</span><h2>Music sync</h2></div><span class="swatch-icon">♫</span></div><p>Equalizer bars react to the sound picked up by your selected microphone. Audio is analysed on this PC and is not recorded or saved.</p><div class="music-row"><span><b>Microphone sync</b><small>Allow microphone access in your browser when prompted.</small></span><button class="button" id="music-sync">Enable mic sync</button></div><div class="notice"><span>i</span><span>USB gives the smoothest animation. 2.4 GHz is supported using a low-bandwidth mode that updates the music levels while keeping the selected palette fixed.</span></div></div>
+        </section>
+        <section class="page" id="page-keys" hidden>
+          <div class="page-intro"><div class="eyebrow">KEY-BY-KEY CONTROL</div><h1>Paint your <em>layout.</em></h1><p>Click a key to colour it. Drag the brightness slider to keep the glow comfortable.</p></div>
+          <div class="panel editor-panel"><div class="editor-head"><div><span class="eyebrow">82 LEDS · DIRECT COLOUR MODE</span><h2 id="selected-key-title">Select a key</h2></div><label class="colour-control"><span>Colour</span><input type="color" id="key-color" value="#c98b85"></label></div><div class="key-grid" id="key-grid"></div><div class="control-row key-brightness"><label for="key-brightness">Selected key brightness <span id="key-brightness-value">60%</span></label><input id="key-brightness" type="range" min="0" max="255" value="153"></div><div class="editor-actions"><button class="button subtle" id="all-keys">Set all keys to this colour</button><button class="button" id="save-keys">Save colours to keyboard <span>→</span></button></div></div>
+          <div class="notice"><span>i</span><span>Per-key colours use the firmware's DIRECT mode and persist in keyboard memory. They replace the running animation until you select another effect.</span></div>
+        </section>
+        <section class="page" id="page-profiles" hidden>
+          <div class="page-intro"><div class="eyebrow">YOUR SETUPS</div><h1>Looks, <em>saved.</em></h1><p>Store colour and motion combinations on this PC, then bring them back anytime.</p></div>
+          <div class="panel profile-panel"><div class="panel-head"><div><span class="eyebrow">LOCAL PROFILES</span><h2>My lighting looks</h2></div><button class="button" id="save-profile">＋ Save current look</button></div><div id="profile-list" class="profile-list"></div><div class="profile-tools"><button class="button subtle" id="export-profiles">Export profiles</button><button class="button subtle" id="import-profiles">Import profiles</button><input type="file" id="profile-file" accept="application/json" hidden></div></div>
+          <div class="notice"><span>i</span><span>Profiles are stored in this browser on your computer. Selecting a profile previews it; press Apply to send it to the keyboard.</span></div>
+        </section>
+      </div>
+      <footer><span>URX GLOW STUDIO <i>·</i> BUILT FOR CORE75</span><span id="footer-message">A softer glow starts here.</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
