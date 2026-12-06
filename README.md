@@ -1,0 +1,31 @@
+# URX Glow Studio
+
+A local lighting studio for the URX Core75. It uses the keyboard's QMK VIA HID interface and does not flash firmware.
+
+## Start
+
+1. Connect the keyboard by USB, or connect the URX 2.4 GHz dongle with the keyboard paired and switched to 2.4G.
+2. Double-click `START-URX-GLOW.bat` (Python 3 must be installed).
+3. In Chrome or Edge, click **Connect USB** for the cable, or **Connect 2.4G** for the paired receiver. Select the matching URX device in the browser prompt. The USB keyboard reports `VID 36B0 / PID 3130`; the 2.4 GHz receiver reports `VID 36B0 / PID 3002`.
+
+The launcher serves the page from `127.0.0.1` because WebHID and microphone capture need a secure browser context. Keep the command window open while using Studio.
+
+## Lighting features
+
+- 52 firmware lighting modes, including the six Core75 PaletteFX effects.
+- 68 software-rendered patterns inspired by the supplied screenshots: motion, nature, reactive, geometric, party, and music effects.
+- 18 curated colour palettes, a custom colour picker, adjustable cyan tint compensation, speed and brightness controls.
+- An 82-key per-key colour editor and local profiles with import/export.
+- A dedicated Music Sync page with microphone-based Equalizer mode. Microphone audio is analysed in the browser; the app does not record or save audio.
+
+Software-rendered patterns stream per-key values through the Core75 VIA custom channel over USB. Keep Studio open and connected while one is running. Music Sync's Equalizer also works over 2.4 GHz in a reduced-rate mode: it sends the selected colors once, then updates only per-key brightness from audio levels. Other custom effects remain preview-only over 2.4 GHz. The curated palettes apply to Studio patterns; they are not aliases for the keyboard's separate built-in PaletteFX presets. **Cyan tint compensation** adds a configurable warm offset to Studio stream and saved per-key values; tune it with the custom white palette because switch tint varies by keyboard and cannot be fully measured by the app. The per-frame values are volatile; use **Save colours to keyboard** only when you want a static scene stored in keyboard memory. Firmware lighting settings use the VIA save command.
+
+## Wireless notes
+
+The app accepts the Core75's wired PID `3130` and the 2.4 GHz receiver PID `3002`. URX documents VIA and URX HUB over 2.4 GHz as experimental. Built-in firmware effects and basic settings can be changed over 2.4 GHz; Music Sync Equalizer uses a lower-bandwidth custom mode, while other continuous custom effects require USB. Wireless writes are unacknowledged and the music animation may update more slowly than USB. 2.4 GHz is not Bluetooth. The keyboard must be paired to the receiver.
+
+## Protocol basis
+
+The app targets the Core75 QMK definitions (`VID 36B0`, wired `PID 3130`, receiver `PID 3002`, 82 RGB-matrix LEDs), QMK VIA Raw HID (`FF60:0061`), and the custom VIA values for per-LED HSV and brightness. The AULA F75 Max reference software has a separate protocol and is not used as the hardware target.
+
+Sources reviewed: [URX Core75 QMK keyboard definition](https://github.com/ShadowHunterX222/qmk_firmware/tree/core75/keyboards/urx/core75), [wired VIA lighting menu](https://github.com/ShadowHunterX222/qmk_firmware/blob/core75/keyboards/urx/core75/URX_Core75_VIA.json), [2.4 GHz VIA lighting menu](https://github.com/ShadowHunterX222/qmk_firmware/blob/core75/keyboards/urx/core75/URX_Core75_VIA_24G.json), and [official URX software guide](https://wiki.urx.co.in/core75/software_firmware/).
