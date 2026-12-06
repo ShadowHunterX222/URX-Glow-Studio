@@ -16,6 +16,7 @@
       <div class="rail-label">WORKSPACE</div>
       <button class="nav active" data-page="studio"><span>◈</span> Lighting studio</button>
       <button class="nav" data-page="music"><span>♫</span> Music sync</button>
+      <button class="nav" data-page="screen"><span>▧</span> Screen sync</button>
       <button class="nav" data-page="keys"><span>⌗</span> Per-key colour</button>
       <button class="nav" data-page="profiles"><span>▤</span> Profiles</button>
       <div class="rail-bottom"><span class="dot"></span><span id="rail-status">Not connected</span><small>CORE75 · USB / 2.4G</small></div>
@@ -42,6 +43,25 @@
           <div class="page-intro"><div class="eyebrow">AUDIO-RESPONSIVE LIGHTING</div><h1>Feel the <em>rhythm.</em></h1><p>Use your microphone to make the keyboard lighting respond to nearby music.</p></div>
           <div class="panel music-panel"><div class="panel-head"><div><span class="eyebrow">LOCAL MICROPHONE</span><h2>Music sync</h2></div><span class="swatch-icon">♫</span></div><p>Choose how the keyboard responds to the beat, then set a steady background colour and brightness. Audio stays on this PC and is not recorded or saved.</p><div class="music-controls"><label>Rhythm<select id="music-rhythm"><option value="green-yellow-red">Green / Yellow / Red</option><option value="rainbow">Rainbow</option><option value="reverse-rainbow">Reverse Rainbow</option><option value="gradient" selected>Gradient</option><option value="spectrum-cycle">Spectrum Cycle</option></select></label><label>Amplitude <span id="music-amplitude-value">50%</span><input id="music-amplitude" type="range" min="0" max="100" value="50"></label><label>Background mode<select id="music-background-mode"><option value="off">Off</option><option value="white" selected>White</option><option value="red">Red</option><option value="orange">Orange</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="purple">Purple</option></select></label><label>Background brightness <span id="music-background-brightness-value">100%</span><input id="music-background-brightness" type="range" min="0" max="100" value="100"></label></div><div class="music-row"><span><b>Microphone sync</b><small>Allow microphone access in your browser when prompted.</small></span><button class="button" id="music-sync">Enable mic sync</button></div><div class="notice"><span>i</span><span>USB gives the smoothest response. 2.4 GHz updates rhythm colours and brightness at a reduced rate.</span></div></div>
         </section>
+        <section class="page" id="page-screen" hidden>
+          <div class="page-intro"><div class="eyebrow">DISPLAY-RESPONSIVE LIGHTING</div><h1>Bring the <em>screen to life.</em></h1><p>Match the keyboard glow to colours on your display, like ambient lighting.</p></div>
+          <div class="panel screen-panel">
+            <div class="panel-head"><div><span class="eyebrow">LOCAL SCREEN CAPTURE</span><h2>Screen sync</h2></div><span class="swatch-icon">▧</span></div>
+            <p>Samples your chosen display on this PC and maps its colours across the Core75 keys. Frames stay local and are not recorded or uploaded.</p>
+            <div class="screen-source-picker" id="screen-source-picker">
+              <label for="screen-source">Capture source</label>
+              <div class="screen-source-row"><select id="screen-source"></select><button class="button subtle" id="screen-refresh">Refresh</button></div>
+            </div>
+            <div class="music-controls screen-controls">
+              <label>Lighting mode<select id="screen-mode"><option value="map">Screen mapped · colours follow their screen position</option><option value="ambient">Ambient wash · one blended screen colour</option></select></label>
+              <label>Colour smoothing <span id="screen-smoothing-value">68%</span><input type="range" id="screen-smoothing" min="0" max="95" value="68"></label>
+            </div>
+            <div class="screen-actions"><button class="button" id="screen-start">Start screen sync</button><button class="button subtle" id="screen-stop" hidden>Stop screen sync</button><span class="screen-status" id="screen-status">Connect by USB, then choose a display to begin.</span></div>
+            <video id="screen-video" muted playsinline></video>
+            <canvas id="screen-canvas" width="45" height="14" hidden></canvas>
+            <div class="notice"><span>i</span><span>Screen sync requires USB for smooth per-key updates. On the web version, allow screen sharing when prompted and keep the page open. The Windows app continues syncing when minimized to the tray.</span></div>
+          </div>
+        </section>
         <section class="page" id="page-keys" hidden>
           <div class="page-intro"><div class="eyebrow">KEY-BY-KEY CONTROL</div><h1>Paint your <em>layout.</em></h1><p>Click a key to colour it. Drag the brightness slider to keep the glow comfortable.</p></div>
           <div class="panel editor-panel"><div class="editor-head"><div><span class="eyebrow">82 LEDS · DIRECT COLOUR MODE</span><h2 id="selected-key-title">Select a key</h2></div><label class="colour-control"><span>Colour</span><input type="color" id="key-color" value="#c98b85"></label></div><div class="key-grid" id="key-grid"></div><div class="control-row key-brightness"><label for="key-brightness">Selected key brightness <span id="key-brightness-value">60%</span></label><input id="key-brightness" type="range" min="0" max="255" value="153"></div><div class="editor-actions"><button class="button subtle" id="all-keys">Set all keys to this colour</button><button class="button" id="save-keys">Save colours to keyboard <span>→</span></button></div></div>
@@ -56,6 +76,6 @@
       <footer><span>URX GLOW STUDIO <i>·</i> BUILT FOR CORE75</span><span id="footer-message">A softer glow starts here.</span></footer>
     </main>
   </div>
-  <script src="app.js?build=whitepoint-3"></script>
+  <script src="app.js?build=8"></script>
 </body>
 </html>

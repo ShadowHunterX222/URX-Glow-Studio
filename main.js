@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, Tray, nativeImage, protocol, session, net } = require('electron');
+const { app, BrowserWindow, Menu, Tray, nativeImage, protocol, session, net, desktopCapturer, ipcMain } = require('electron');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
@@ -8,6 +8,7 @@ const SCHEME = 'urxstudio';
 let windowRef = null;
 let tray = null;
 let quitting = false;
+let selectedCaptureSourceId = null;
 
 protocol.registerSchemesAsPrivileged([{
   scheme: SCHEME,
@@ -31,6 +32,34 @@ function installHidPermissions() {
     event.preventDefault();
     const match = details.deviceList.find(device => device.vendorId === VID && PIDS.has(device.productId));
     callback(match?.deviceId);
+  });
+}
+
+function installScreenCapture() {
+  const ses = session.defaultSession;
+  ipcMain.handle('urx:list-screen-sources', async event => {
+    if (event.sender !== windowRef?.webContents) throw new Error('Screen source access is limited to URX Glow Studio.');
+    const sources = await desktopCapturer.getSources({ types: ['screen', 'window'], fetchWindowIcons: false });
+    return sources.map(source => ({ id: source.id, name: source.name }));
+  });
+  ipcMain.handle('urx:select-screen-source', async (event, sourceId) => {
+    if (event.sender !== windowRef?.webContents) throw new Error('Screen source access is limited to URX Glow Studio.');
+    const sources = await desktopCapturer.getSources({ types: ['screen', 'window'], fetchWindowIcons: false });
+    const source = sources.find(item => item.id === sourceId);
+    if (!source) throw new Error('That display is no longer available. Refresh the source list.');
+    selectedCaptureSourceId = source.id;
+    return true;
+  });
+  ses.setDisplayMediaRequestHandler(async (_request, callback) => {
+    try {
+      const sources = await desktopCapturer.getSources({ types: ['screen', 'window'], fetchWindowIcons: false });
+      const selected = sources.find(source => source.id === selectedCaptureSourceId)
+        || sources.find(source => source.id.startsWith('screen:'))
+        || sources[0];
+      callback(selected ? { video: selected } : {});
+    } catch {
+      callback({});
+    }
   });
 }
 
@@ -96,6 +125,7 @@ app.whenReady().then(async () => {
     return net.fetch(pathToFileURL(target).href);
   });
   installHidPermissions();
+  installScreenCapture();
   createTray();
   createWindow();
 });
