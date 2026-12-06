@@ -1,4 +1,4 @@
-const CACHE = 'urx-glow-studio-v3';
+const CACHE = 'urx-glow-studio-v4';
 const ASSETS = ['./', './index.html', './app.js', './styles.css', './manifest.webmanifest', './assets/icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
