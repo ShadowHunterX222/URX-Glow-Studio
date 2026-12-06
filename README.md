@@ -4,15 +4,15 @@ A local lighting studio for the URX Core75. It uses the keyboard's QMK VIA HID i
 
 ## Web version
 
-The web app runs on GitHub Pages over HTTPS, which lets supported Chromium browsers request WebHID access. The browser page must remain open to stream custom effects. Browsers may throttle background tabs, and closing the tab ends its lighting stream. A service worker caches the app shell for offline loading; it does not keep keyboard effects running after the page closes.
+[Open the URX Glow Studio web driver](https://ShadowHunterX222.github.io/URX-Glow-Studio/) in Chrome or Edge. The web app runs over HTTPS so supported Chromium browsers can request WebHID access. The browser page must remain open to stream custom effects. Browsers may throttle background tabs, and closing the tab ends its lighting stream. A service worker caches the app shell for offline loading; it does not keep keyboard effects running after the page closes.
 
-After GitHub Pages is enabled for this repository, open `https://ShadowHunterX222.github.io/URX-Glow-Studio/` in Chrome or Edge. Connect by USB for all custom Studio effects. Music Sync supports reduced-rate 2.4 GHz streaming.
+The web link becomes active after GitHub Pages is enabled for this repository. Connect by USB for all custom Studio effects. Music Sync supports reduced-rate 2.4 GHz streaming.
 
 ## Windows app
 
-Download `URX-Glow-Studio-Setup-1.0.0.exe` from the repository's **Releases** page, run the installer, then launch URX Glow Studio. It uses the same interface and WebHID protocol. Minimizing or closing the app window hides it in the Windows notification area, so its lighting stream continues. Right-click the tray icon and select **Quit and stop lighting** to stop the process and its stream.
+[Download the Windows installer](https://github.com/ShadowHunterX222/URX-Glow-Studio/releases/download/v1.0.0/URX-Glow-Studio-Setup-1.0.0.exe) from the repository's [Releases page](https://github.com/ShadowHunterX222/URX-Glow-Studio/releases), run it, then launch URX Glow Studio. It uses the same interface and WebHID protocol. Minimizing or closing the app window hides it in the Windows notification area, so its lighting stream continues. Right-click the tray icon and select **Quit and stop lighting** to stop the process and its stream.
 
-The installer is built by the `Build Windows installer` GitHub Actions workflow. To build a release, run that workflow with a version such as `v1.0.0`, or push a matching version tag.
+The installer is 115 MB, so it is attached to the GitHub Release rather than stored in the repository's file list. The installer is built by the `Build Windows installer` GitHub Actions workflow. To build a release, run that workflow with a version such as `v1.0.0`, or push a matching version tag.
 
 ## Local development
 
