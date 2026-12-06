@@ -6,7 +6,7 @@ A local lighting studio for the URX Core75. It uses the keyboard's QMK VIA HID i
 
 [Open the URX Glow Studio web driver](https://ShadowHunterX222.github.io/URX-Glow-Studio/) in Chrome or Edge. The web app runs over HTTPS so supported Chromium browsers can request WebHID access. The browser page must remain open to stream custom effects. Browsers may throttle background tabs, and closing the tab ends its lighting stream. A service worker caches the app shell for offline loading; it does not keep keyboard effects running after the page closes.
 
-The web link becomes active after GitHub Pages is enabled for this repository. Connect by USB for all custom Studio effects. Music Sync supports reduced-rate 2.4 GHz streaming.
+Connect by USB for all custom Studio effects. Music Sync supports reduced-rate 2.4 GHz streaming.
 
 ## Windows app
 
