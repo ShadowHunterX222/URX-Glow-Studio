@@ -10,7 +10,7 @@ Connect by USB for all custom Studio effects. Music Sync supports reduced-rate 2
 
 ## Windows app
 
-[Download the Windows installer](https://github.com/ShadowHunterX222/URX-Glow-Studio/releases/download/v1.0.0/URX-Glow-Studio-Setup-1.0.0.exe) from the repository's [Releases page](https://github.com/ShadowHunterX222/URX-Glow-Studio/releases), run it, then launch URX Glow Studio. It uses the same interface and WebHID protocol. Minimizing or closing the app window hides it in the Windows notification area, so its lighting stream continues. Right-click the tray icon and select **Quit and stop lighting** to stop the process and its stream.
+[Download the Windows installer](https://github.com/ShadowHunterX222/URX-Glow-Studio/releases/download/v1.0.1/URX-Glow-Studio-Setup-1.0.0.exe) from the repository's [Releases page](https://github.com/ShadowHunterX222/URX-Glow-Studio/releases), run it, then launch URX Glow Studio. It uses the same interface and WebHID protocol. Minimizing or closing the app window hides it in the Windows notification area, so its lighting stream continues. Right-click the tray icon and select **Quit and stop lighting** to stop the process and its stream.
 
 The installer is 115 MB, so it is attached to the GitHub Release rather than stored in the repository's file list. The installer is built by the `Build Windows installer` GitHub Actions workflow. To build a release, run that workflow with a version such as `v1.0.0`, or push a matching version tag.
 
