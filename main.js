@@ -17,6 +17,7 @@ protocol.registerSchemesAsPrivileged([{
 
 function installHidPermissions() {
   const ses = session.defaultSession;
+  const isCore75 = device => Number(device?.vendorId) === VID && PIDS.has(Number(device?.productId));
   ses.setPermissionCheckHandler((_webContents, permission, origin, details) => {
     if (origin !== `${SCHEME}://app`) return false;
     if (permission === 'hid') return true;
@@ -27,26 +28,21 @@ function installHidPermissions() {
     const allowed = permission === 'hid' || (permission === 'media' && details?.mediaTypes?.includes('audio'));
     callback(Boolean(allowed));
   });
-  ses.setDevicePermissionHandler(({ device }) => device?.vendorId === VID && PIDS.has(device?.productId));
+  ses.setDevicePermissionHandler(({ device }) => isCore75(device));
   ses.on('select-hid-device', (event, details, callback) => {
     event.preventDefault();
-    // The Core75 receiver exposes multiple HID interfaces. Match the VIA raw
-    // HID collection, rather than the first keyboard/input interface sharing
-    // the same VID/PID.
+    // Electron versions differ in whether HID identifiers and usages arrive as
+    // numbers or numeric strings. Normalize before choosing the raw VIA iface.
     const hasViaCollection = collections => (collections || []).some(collection =>
-      (collection.usagePage === 0xFF60 && collection.usage === 0x61)
+      (Number(collection.usagePage) === 0xFF60 && Number(collection.usage) === 0x61)
       || hasViaCollection(collection.children)
     );
-    const match = details.deviceList.find(device =>
-      device.vendorId === VID
-      && PIDS.has(device.productId)
-      && hasViaCollection(device.collections)
-    ) || details.deviceList.find(device =>
-      device.vendorId === VID && PIDS.has(device.productId)
-    );
-    // requestDevice already filters by the renderer's FF60 usagePage request.
-    // Fall back to that filtered candidate if this Electron build omits its
-    // collection metadata from select-hid-device.
+    const devices = Array.isArray(details.deviceList) ? details.deviceList : [];
+    const match = devices.find(device => isCore75(device) && hasViaCollection(device.collections))
+      || devices.find(isCore75)
+      // Chromium has already applied requestDevice's VID/PID/usagePage filter,
+      // so the first remaining candidate is safe when Electron omits metadata.
+      || devices[0];
     callback(match?.deviceId || '');
   });
 }
