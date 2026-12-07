@@ -18,31 +18,32 @@ protocol.registerSchemesAsPrivileged([{
 function installHidPermissions() {
   const ses = session.defaultSession;
   const isCore75 = device => Number(device?.vendorId) === VID && PIDS.has(Number(device?.productId));
+  const isAppOrigin = origin => typeof origin === 'string' && origin.startsWith(`${SCHEME}://app`);
+  // Identifiers and usages may arrive as numbers or numeric strings depending on the Electron build.
+  const hasViaCollection = collections => (collections || []).some(collection =>
+    (Number(collection.usagePage) === 0xFF60 && Number(collection.usage) === 0x61)
+    || hasViaCollection(collection.children)
+  );
   ses.setPermissionCheckHandler((_webContents, permission, origin, details) => {
-    if (origin !== `${SCHEME}://app`) return false;
+    const requesting = origin || details?.requestingUrl || details?.embeddingOrigin || '';
+    if (!isAppOrigin(requesting)) return false;
     if (permission === 'hid') return true;
     if (permission === 'media' && details?.mediaType === 'audio') return true;
     return false;
   });
   ses.setPermissionRequestHandler((_webContents, permission, callback, details) => {
-    const allowed = permission === 'hid' || (permission === 'media' && details?.mediaTypes?.includes('audio'));
+    const allowed = isAppOrigin(details?.requestingUrl || '') && (permission === 'hid' || (permission === 'media' && details?.mediaTypes?.includes('audio')));
     callback(Boolean(allowed));
   });
-  ses.setDevicePermissionHandler(({ device }) => isCore75(device));
+  // Pre-grant the Core75 so navigator.hid.getDevices() finds it without a picker.
+  ses.setDevicePermissionHandler(({ deviceType, device }) => (!deviceType || deviceType === 'hid') && isCore75(device));
   ses.on('select-hid-device', (event, details, callback) => {
     event.preventDefault();
-    // Electron versions differ in whether HID identifiers and usages arrive as
-    // numbers or numeric strings. Normalize before choosing the raw VIA iface.
-    const hasViaCollection = collections => (collections || []).some(collection =>
-      (Number(collection.usagePage) === 0xFF60 && Number(collection.usage) === 0x61)
-      || hasViaCollection(collection.children)
-    );
-    const devices = Array.isArray(details.deviceList) ? details.deviceList : [];
-    const match = devices.find(device => isCore75(device) && hasViaCollection(device.collections))
-      || devices.find(isCore75)
-      // Chromium has already applied requestDevice's VID/PID/usagePage filter,
-      // so the first remaining candidate is safe when Electron omits metadata.
-      || devices[0];
+    const devices = (Array.isArray(details.deviceList) ? details.deviceList : []).filter(isCore75);
+    const hasMetadata = devices.some(device => (device.collections || []).length > 0);
+    // Only the raw VIA interface (usage page FF60) can be opened by WebHID. If Electron reports
+    // collection metadata, require it; otherwise fall back to the first Core75 candidate.
+    const match = devices.find(device => hasViaCollection(device.collections)) || (hasMetadata ? null : devices[0]);
     callback(match?.deviceId || '');
   });
 }
@@ -128,6 +129,11 @@ app.commandLine.appendSwitch('disable-background-timer-throttling');
 app.commandLine.appendSwitch('disable-renderer-backgrounding');
 app.commandLine.appendSwitch('disable-backgrounding-occluded-windows');
 app.on('before-quit', () => { quitting = true; });
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', () => showWindow());
+}
 app.whenReady().then(async () => {
   await protocol.handle(SCHEME, request => {
     const pathname = decodeURIComponent(new URL(request.url).pathname).replace(/^[/\\]+/, '');
