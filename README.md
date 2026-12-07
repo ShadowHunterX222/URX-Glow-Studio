@@ -10,9 +10,9 @@ Connect by USB for all custom Studio effects. Music Sync supports reduced-rate 2
 
 ## Windows app
 
-Once the installer build completes, download **URX-Glow-Studio-Setup-1.0.9.exe** from the [v1.0.9 release](https://github.com/ShadowHunterX222/URX-Glow-Studio/releases/tag/v1.0.9). To start the build, open the [Windows installer workflow](https://github.com/ShadowHunterX222/URX-Glow-Studio/actions/workflows/release-windows.yml), choose **Run workflow**, enter `v1.0.9`, and run it. The installer attaches to that release automatically. It uses the same interface and WebHID protocol. Minimizing or closing the app window hides it in the Windows notification area, so its lighting stream continues. Right-click the tray icon and select **Quit and stop lighting** to stop the process and its stream.
+Once the installer build completes, download **URX-Glow-Studio-Setup-1.0.10.exe** from the [v1.0.10 release](https://github.com/ShadowHunterX222/URX-Glow-Studio/releases/tag/v1.0.10). To start the build, open the [Windows installer workflow](https://github.com/ShadowHunterX222/URX-Glow-Studio/actions/workflows/release-windows.yml), choose **Run workflow**, enter `v1.0.10`, and run it. The installer attaches to that release automatically. It uses the same interface and WebHID protocol. Minimizing or closing the app window hides it in the Windows notification area, so its lighting stream continues. Right-click the tray icon and select **Quit and stop lighting** to stop the process and its stream.
 
-Version 1.0.9 includes a Windows USB HID selection fix for Electron's differing device metadata formats. The installer is attached to the GitHub Release rather than stored in the repository's file list. The installer is built by the `Build Windows installer` GitHub Actions workflow. To build a release, run that workflow with a version such as `v1.0.0`, or push a matching version tag.
+Version 1.0.10 removes the raw-usage filter from the Windows device request so Electron can enumerate all Core75 interfaces, then selects and verifies the VIA interface. The installer is attached to the GitHub Release rather than stored in the repository's file list. The installer is built by the `Build Windows installer` GitHub Actions workflow. To build a release, run that workflow with a version such as `v1.0.0`, or push a matching version tag.
 
 ## Local development
 
