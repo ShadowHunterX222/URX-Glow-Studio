@@ -41,7 +41,12 @@ function installHidPermissions() {
       device.vendorId === VID
       && PIDS.has(device.productId)
       && hasViaCollection(device.collections)
+    ) || details.deviceList.find(device =>
+      device.vendorId === VID && PIDS.has(device.productId)
     );
+    // requestDevice already filters by the renderer's FF60 usagePage request.
+    // Fall back to that filtered candidate if this Electron build omits its
+    // collection metadata from select-hid-device.
     callback(match?.deviceId || '');
   });
 }
