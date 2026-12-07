@@ -30,8 +30,19 @@ function installHidPermissions() {
   ses.setDevicePermissionHandler(({ device }) => device?.vendorId === VID && PIDS.has(device?.productId));
   ses.on('select-hid-device', (event, details, callback) => {
     event.preventDefault();
-    const match = details.deviceList.find(device => device.vendorId === VID && PIDS.has(device.productId));
-    callback(match?.deviceId);
+    // The Core75 receiver exposes multiple HID interfaces. Match the VIA raw
+    // HID collection, rather than the first keyboard/input interface sharing
+    // the same VID/PID.
+    const hasViaCollection = collections => (collections || []).some(collection =>
+      (collection.usagePage === 0xFF60 && collection.usage === 0x61)
+      || hasViaCollection(collection.children)
+    );
+    const match = details.deviceList.find(device =>
+      device.vendorId === VID
+      && PIDS.has(device.productId)
+      && hasViaCollection(device.collections)
+    );
+    callback(match?.deviceId || '');
   });
 }
 
