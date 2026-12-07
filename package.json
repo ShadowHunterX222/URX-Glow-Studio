@@ -1,6 +1,6 @@
 {
   "name": "urx-glow-studio",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Custom lighting studio for the URX Core75 keyboard.",
   "main": "main.js",
   "author": "URX Glow Studio",
@@ -16,7 +16,9 @@
   "build": {
     "appId": "in.urx.glowstudio",
     "productName": "URX Glow Studio",
-    "directories": { "output": "dist" },
+    "directories": {
+      "output": "dist"
+    },
     "files": [
       "app.js",
       "index.html",
@@ -28,7 +30,9 @@
       "assets/**/*"
     ],
     "win": {
-      "target": ["nsis"],
+      "target": [
+        "nsis"
+      ],
       "artifactName": "URX-Glow-Studio-Setup-${version}.${ext}"
     },
     "nsis": {
