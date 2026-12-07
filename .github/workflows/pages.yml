@@ -26,6 +26,10 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # Pages can briefly return an empty artifact list after upload. Give the
+      # artifact index time to catch up before deploy-pages queries it.
+      - name: Wait for Pages artifact indexing
+        run: sleep 30
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
